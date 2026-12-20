@@ -1,41 +1,130 @@
 # FakturaPur
 
-> ## Bitte noch nicht verwenden
->
-> FakturaPur ist noch in Entwicklung und **noch nicht zur Verwendung freigegeben**. Bitte nehmen Sie es nicht in Betrieb, auch nicht zum Ausprobieren. Vor einer ersten Verwendung bitte Rücksprache mit **info@iproda.de** halten.
+FakturaPur ist ein Rechnungsprogramm für Selbstständige sowie kleine und mittlere Firmen. Sie schreiben Angebote und Rechnungen, erfassen Zeiten, legen Eingangsrechnungen ab und übergeben Ihre Daten an die Steuerberatung. Rechnungen entstehen auf Wunsch als E-Rechnung (ZUGFeRD oder XRechnung).
 
-Rechnungsprogramm für Selbstständige und kleine Firmen: Kunden, Angebote, Zeiterfassung, Rechnungen als E-Rechnung (ZUGFeRD und XRechnung), Eingangsrechnungen und Export für den Steuerberater. FakturaPur läuft auf Ihrem eigenen Windows-Rechner und wird im Browser bedient.
+FakturaPur läuft auf einem Windows-11-Rechner (64 Bit) und die Grundversion ist kostenlos. Die Webseite zum Produkt finden Sie unter https://www.iproda.de/FakturaPur.html.
 
-> **Beta-Version: noch nicht fertig, sie kann Fehler enthalten. Nur für Unternehmer.**
->
-> Wir empfehlen, FakturaPur zunächst mit **Testdaten** zu nutzen. Wir verhindern es nicht, wenn Sie gleich mit echten Daten arbeiten, das geschieht aber auf eigene Verantwortung: Machen Sie vorher eine Datensicherung und prüfen Sie alle Ergebnisse (Rechnungen, E-Rechnungen, Summen, Exporte), bevor Sie sie verwenden.
+> **Beta-Version.** Sie können von Beginn an dabei sein und Änderungen und Wünsche einstellen. Nicht alles ist schon fertig; Probleme beheben wir zeitnah. Legen Sie vor dem Einsatz mit echten Daten eine Datensicherung an.
+
+## Was FakturaPur kann
+
+**Verkauf**
+- **Kunden und Artikel:** Kundenstamm, Artikelstamm mit Standardpreis und Kundenpreisen mit Gültigkeit, eigene Einheiten (zum Beispiel „Sack“ oder „m²“).
+- **Angebote** schreiben.
+- **Zeiterfassung:** Zeiten je Projekt und Mitarbeiter erfassen, Zeitnachweise für den Kunden erstellen und alte Zeiten aus einer Excel-Vorlage oder JSON-Datei importieren. Aus offenen Zeiten entsteht mit einem Klick ein Rechnungsentwurf.
+- **Rechnungen** mit Positionen, Rabatt, Umsatzsteuer und Zahlungsziel, als PDF mit eingebetteter E-Rechnung (ZUGFeRD) oder als reine XRechnung. Die erzeugten Dateien werden mit dem Prüfwerkzeug KoSIT-Validator und mit Mustang geprüft. Auf der Rechnung steht ein QR-Code (GiroCode) zum Bezahlen per Banking-App. Reverse Charge ist berücksichtigt.
+- **Storno und Gutschrift:** Korrekturen laufen über eine Gutschrift.
+- **Festschreiben (GoBD):** Eine festgeschriebene Rechnung lässt sich nicht mehr ändern; Änderungen werden nachvollziehbar protokolliert.
+- **CO2-Block für Heizöl:** Wer Heizöl verkauft, kann je Firma einen CO2-Block auf der Rechnung einschalten. Die Werte tragen Sie selbst ein.
+- **Offene Posten im Blick:** Die Übersicht zeigt, was offen, teilbezahlt oder überfällig ist.
+
+**Einkauf und Buchhaltung**
+- **Eingangsrechnungen** ablegen und lesbar anzeigen, auch E-Rechnungen (XML, ZUGFeRD), mit Überweisungs-QR-Code (GiroCode). Mit Zahlungsmerker und Aufwandskonto behalten Sie den Überblick.
+- **Aufteilen:** Eine Eingangsrechnung lässt sich auf mehrere Konten und Steuersätze verteilen; der Export erfolgt je Teil.
+- **Prüfung und Freigabe mit Eingangsstempel:** Eingegangen, geprüft, freigegeben, bezahlt, mit Name, Datum und Uhrzeit je Schritt. Auf Wunsch je Firma einschaltbar; einfach (eine Person) oder streng (Vier-Augen-Prinzip). FakturaPur überweist nichts; die Zahlung ist ein Vermerk.
+- **Kontoauszug-Abgleich:** Kontoauszüge einlesen und Zahlungen zuordnen; Zahlungskonten für Bank, Kreditkarte und PayPal.
+- **Export für die Steuerberatung:** Aus- und Eingangsrechnungen als DATEV-Datei nach öffentlicher DATEV-Spezifikation (EXTF) oder als CSV. Bereits Exportiertes ist markiert.
+- **Volltextsuche** über Kunden, Rechnungen, Angebote und Eingangsrechnungen.
+
+**Betrieb**
+- **Mehrere Firmen** getrennt führen, jede mit eigenen Daten.
+- **Mehrere Benutzer** mit Administrator (im Betrieb mit zentralem Rechner) und **Rollen je Firma**: Sachbearbeiter, Freigeber, Zahlung und Leser. Ein Benutzer kann in jeder Firma eine andere Rolle haben.
+- **Automatische Datensicherung** mit Ablage in einem Ordner oder auf einem Netzlaufwerk.
+- **Mobil lesbar:** Die Oberfläche passt sich dem Handy an.
+- **E-Rechnungs-Viewer:** E-Rechnungen (XML, ZUGFeRD-PDF) lesbar wie eine Rechnung ansehen, drucken oder als PDF speichern, per Doppelklick oder „Öffnen mit“. Die Daten bleiben auf Ihrem Rechner. Der Viewer ist kostenlos und funktioniert auch ohne FakturaPur.
+
+## Betriebsarten
+
+- **Arbeitsplatz:** FakturaPur läuft auf Ihrem Windows-11-Rechner, und Sie arbeiten direkt am Programm. Die Daten liegen auf diesem Rechner. Das ist der einfachste Weg für Selbstständige.
+- **Zentraler Rechner (Server):** FakturaPur läuft auf einem Rechner im Büro oder im Heimnetz. Mehrere Personen arbeiten im Browser ihrer Geräte, jeweils mit eigener Anmeldung. Die Verbindung ist verschlüsselt (HTTPS).
+
+Der **E-Rechnungs-Viewer** ist ein kostenloses Zusatzprogramm. Er braucht weder Arbeitsplatz noch zentralen Rechner und funktioniert auch ohne FakturaPur.
+
+## Kostenlos starten
+
+Die Grundversion ist kostenlos. Nach dem Start können Sie eine **Beispielfirma mit erfundenen Daten** ausprobieren, ohne Ihre eigenen Daten anzufassen. Dann legen Sie Ihre eigene Firma an und starten.
+
+## Als Nächstes
+
+Diese Funktionen sind geplant und noch nicht enthalten:
+- Anmeldung über Active Directory
+- KI-Unterstützung: Steuerung der App und Erfassung von Eingangsrechnungen
 
 ## Herunterladen
 
-Die Ausgaben stehen unter „Releases“ in diesem Repository. Zu jeder Ausgabe gehören:
+Alle Dateien stehen unter „Releases“ in diesem Repository. Zu jeder Version gehören:
 
-| Datei | Inhalt |
+| Datei | Wofür |
 |---|---|
-| `FakturaPur-<Version>-win-x64.zip` | Programm für Windows 11 (64 Bit), ein .NET SDK ist nicht nötig |
-| `FakturaPur-<Version>-win-x64.zip.sha256` | Prüfsumme des Pakets |
-| `update.json`, `update.json.sig` | Beschreibung der Ausgabe mit Prüfsumme (SHA-256) für die Aktualisierung im Programm, dazu die Signatur. In der Beta prüft das Programm nur die Prüfsumme über HTTPS; eine Signaturpflicht kommt erst nach der Beta (eine vorhandene Signatur wird geprüft, sobald der öffentliche Schlüssel im Programm liegt) |
-| `NOTEBOOK_SERVER.html` | Anleitung zum Einrichten auf einem Windows-11-Rechner im Heimnetz |
-| `FakturaPur-<Version>-Lizenzhinweise.zip` | Lizenzen der enthaltenen Bausteine anderer Urheber |
+| `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip` | A) der E-Rechnungs-Viewer |
+| `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip.sha256` | Prüfsumme dazu |
+| `FakturaPur-<Version>-win-x64.zip` | B) FakturaPur für den Arbeitsplatz (Windows 11, 64 Bit); ein .NET SDK ist nicht nötig |
+| `FakturaPur-<Version>-win-x64.zip.sha256` | Prüfsumme dazu |
+| `update.json`, `viewer-update.json` | nur für die automatische Aktualisierung; bitte nicht herunterladen |
 
-Die Einträge „Source code“, die GitHub selbst anfügt, enthalten nur diese Seite, nicht das Programm.
+Die Einträge „Source code“ fügt GitHub automatisch an; sie enthalten nur diese Seite, nicht das Programm.
 
-## Prüfsumme vergleichen
+**Prüfsumme vergleichen:** In der PowerShell im Ordner der heruntergeladenen Datei
 
-In der PowerShell, im Ordner der heruntergeladenen Datei:
-
-`Get-FileHash .\FakturaPur-<Version>-win-x64.zip -Algorithm SHA256`
+```powershell
+Get-FileHash .\FakturaPur-<Version>-win-x64.zip -Algorithm SHA256
+```
 
 Die ausgegebene Zeichenfolge muss der in der `.sha256`-Datei gleichen (Groß- und Kleinschreibung spielt keine Rolle). Weicht sie ab, verwenden Sie das Paket nicht.
 
-Das Paket ist noch nicht digital signiert. Windows kann beim Start warnen.
+## Installation
 
-## Einrichten
+Die Programme brauchen die Windows-Komponente „WebView2“, die auf Windows 11 in der Regel schon vorhanden ist.
 
-Folgen Sie der Anleitung `NOTEBOOK_SERVER.html`. Die Nutzungsbedingungen und die Lizenzen der Bausteine zeigt FakturaPur unter „Einstellungen“.
+**Hinweis zu Windows:** Das Programm ist noch nicht digital signiert. Windows kann deshalb beim Entpacken oder Starten warnen („Der Computer wurde durch Windows geschützt“, SmartScreen). Vorbeugen: Rechtsklick auf die ZIP-Datei, „Eigenschaften“, „Zulassen“ anhaken, „OK“, dann erst entpacken. Erscheint die Warnung trotzdem, wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“.
+
+### A) E-Rechnungs-Viewer
+
+1. `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip` herunterladen, die Prüfsumme vergleichen und die ZIP-Datei in einen beliebigen Ordner entpacken.
+2. Im Ordner `app` die Datei `FakturaPur.Viewer.exe` doppelt anklicken. Der Viewer startet.
+3. Beim ersten Start fragt er „Jetzt installieren?“. Mit „Ja“ richtet er sich für Ihr Benutzerkonto ein (ohne Administratorrechte): Startmenü, Desktop-Symbol, ein Eintrag unter „Apps“ und der Eintrag unter „Öffnen mit“ für XML- und PDF-Dateien. Mit „Nein“ beendet sich das Programm wieder.
+4. Starten Sie den Viewer ab dann über das Startmenü oder das Desktop-Symbol. Das Symbol in der Taskleiste heften Sie selbst an (Rechtsklick auf das Symbol, „An Taskleiste anheften“).
+5. Eine E-Rechnung (XML oder PDF mit ZUGFeRD) auswählen, etwa per Doppelklick oder über „Datei wählen“. Sie sehen sie lesbar wie eine Rechnung; drucken oder als PDF speichern können Sie sie von dort. Das PDF trägt den Hinweis, dass es eine Kopie ist.
+6. Rechnungen per Rechtsklick „Öffnen mit“ öffnen: Wählen Sie beim ersten Mal den Viewer aus und bestätigen Sie „Immer diese App verwenden“ (für XML ist das ein Doppelklick auf die Datei). Windows erlaubt Programmen nicht, das selbst festzulegen; Ihr Standardprogramm für PDF bleibt unverändert.
+
+**Aktualisieren:** Gibt es eine neue Version, genügt ein Klick auf den Hinweis im Viewer; er lädt die neue Version, prüft sie, ersetzt sich und startet neu. **Entfernen:** unter „Apps“ in den Windows-Einstellungen („Installierte Apps“, E-Rechnungs-Viewer, „Deinstallieren“). Der Viewer liest die Datei nur auf Ihrem Rechner, speichert keine Rechnungsdaten und ist nur auf diesem Rechner erreichbar.
+
+### B) Arbeitsplatz
+
+1. `FakturaPur-<Version>-win-x64.zip` herunterladen, die Prüfsumme vergleichen (siehe oben) und die ZIP-Datei in einen beliebigen Ordner entpacken.
+2. Im Ordner `app` die Datei `FakturaPur.exe` doppelt anklicken. FakturaPur startet.
+3. Beim ersten Start fragt das Programm „Jetzt installieren?“. Mit „Ja“ richtet es sich für Ihr Benutzerkonto ein (ohne Administratorrechte): Startmenü, Desktop-Symbol und ein Eintrag unter „Apps“. Mit „Nein“ beendet sich das Programm wieder.
+4. Starten Sie FakturaPur ab dann über das Startmenü oder das Desktop-Symbol; den entpackten Ordner brauchen Sie nicht mehr. Das Symbol in der Taskleiste heften Sie selbst an (Rechtsklick auf das Symbol, „An Taskleiste anheften“); Windows erlaubt das Programmen nicht.
+5. Beim ersten Start bestätigen Sie die Beta-Bedingungen und können die Beispielfirma ausprobieren oder gleich Ihre eigene Firma anlegen.
+
+**Aktualisieren:** Siehe unten unter „Aktualisierung“. **Entfernen:** unter „Apps“ in den Windows-Einstellungen („Installierte Apps“, FakturaPur, „Deinstallieren“). Beim Entfernen fragt das Programm, ob auch Ihre Daten (Rechnungen, Kunden, Belege) gelöscht werden sollen; Vorgabe ist „Nein“, die Daten bleiben dann erhalten.
+
+### C) Zentraler Rechner (Server)
+
+Für mehrere Personen richten Sie FakturaPur auf einem zentralen Rechner im Büro oder im Heimnetz ein. Die Einrichtung macht der Systemadministrator mit dem Skript `setup.ps1` in einer PowerShell als Administrator, Schritt für Schritt. Dabei wählen Sie die Datenbank, richten die verschlüsselte Verbindung (HTTPS) ein und melden die Geräte an.
+
+Die vollständige Anleitung mit allen Befehlen, Voraussetzungen, Sicherung, Aktualisierung und Entfernen steht in **[BETRIEB.md](BETRIEB.md)**. Die ausführliche Anleitung für den Server (`NOTEBOOK_SERVER.html`) liegt im Programmpaket.
+
+## Aktualisierung
+
+FakturaPur sucht beim Start und danach alle 24 Stunden nach einer neuen Version. Die Suche lässt sich unter „Einstellungen“ abschalten.
+
+- **Am Arbeitsplatz:** Das Programm zeigt einen Hinweis. Ein Klick genügt: FakturaPur fragt nach, lädt die neue Version, prüft sie, ersetzt sich und startet neu. Ihre Daten bleiben erhalten. Eingespielt wird erst nach Ihrer Bestätigung.
+- **Am zentralen Rechner:** Nur der Systemadministrator sieht den Hinweis und aktualisiert am Server selbst; Einzelheiten stehen in [BETRIEB.md](BETRIEB.md).
+- **Der E-Rechnungs-Viewer** arbeitet genauso: Hinweis, Klick, Bestätigung.
+
+## Datenschutz
+
+Ihre Daten bleiben auf Ihrem eigenen Rechner. FakturaPur fragt nur bei GitHub nach neuen Versionen; GitHub sieht dabei die IP-Adresse des Rechners. Rechnungs- oder Kundendaten werden nie gesendet. Die Suche nach Versionen lässt sich in den Einstellungen abschalten; der E-Rechnungs-Viewer fragt erst nach Ihrer Bestätigung und lässt sich ebenso abschalten.
+
+## Rückmeldung
+
+Ihre Rückmeldung hilft uns sehr. Schreiben Sie an **info@iproda.de** oder nutzen Sie in der App den Knopf „Problem melden“. Er stellt eine fertige E-Mail zusammen; Sie sehen den ganzen Text vor dem Senden, FakturaPur sendet nie selbst etwas.
+
+## Kontakt und Rechtliches
+
+- E-Mail: info@iproda.de
+- Webseite: https://www.iproda.de/FakturaPur.html
+- Die Nutzungsbedingungen und die Lizenzen der enthaltenen Bausteine zeigt FakturaPur unter „Einstellungen“; sie liegen auch im Programmpaket.
 
 © IPRODA.de Jürgen Teufel. Alle Rechte vorbehalten.
