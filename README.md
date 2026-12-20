@@ -18,7 +18,7 @@ Die Ausgaben stehen unter „Releases“ in diesem Repository. Zu jeder Ausgabe 
 |---|---|
 | `FakturaPur-<Version>-win-x64.zip` | Programm für Windows 11 (64 Bit), ein .NET SDK ist nicht nötig |
 | `FakturaPur-<Version>-win-x64.zip.sha256` | Prüfsumme des Pakets |
-| `update.json`, `update.json.sig` | signierte Beschreibung der Ausgabe für die Aktualisierung im Programm |
+| `update.json`, `update.json.sig` | Beschreibung der Ausgabe mit Prüfsumme (SHA-256) für die Aktualisierung im Programm, dazu die Signatur. In der Beta prüft das Programm nur die Prüfsumme über HTTPS; eine Signaturpflicht kommt erst nach der Beta (eine vorhandene Signatur wird geprüft, sobald der öffentliche Schlüssel im Programm liegt) |
 | `NOTEBOOK_SERVER.html` | Anleitung zum Einrichten auf einem Windows-11-Rechner im Heimnetz |
 | `FakturaPur-<Version>-Lizenzhinweise.zip` | Lizenzen der enthaltenen Bausteine anderer Urheber |
 
