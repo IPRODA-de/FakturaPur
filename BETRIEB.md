@@ -47,7 +47,7 @@ Mit eigener Domain lässt sich statt der eigenen Zertifizierungsstelle ein Zerti
 Auf dem Server sieht nur der Systemadministrator den Hinweis auf eine neue Version. Er aktualisiert am Server selbst, als Administrator in der PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\update.ps1" -Version 0.9.18
+powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\update.ps1" -Version 0.9.19
 ```
 
 Das Skript lädt das Paket von GitHub, prüft die Prüfsumme, sichert Programm und Daten, spielt die neue Version ein und prüft, ob sie antwortet; sonst holt es den alten Stand zurück. Danach jede Firma einmal öffnen. Legen Sie vorab eine Datensicherung an.
@@ -63,6 +63,12 @@ Achtung: Alles, was seit der Aktualisierung erfasst wurde, fehlt dann. Die Ordne
 ### Datensicherung
 
 Im Servermodus sichert FakturaPur täglich um 02:00 Uhr; die Uhrzeit ist einstellbar. War der Rechner zu dieser Zeit ausgeschaltet, wird die Sicherung beim nächsten Start nachgeholt. Ablageort, Netzwerkpfad (NAS) und Passwort stellen Sie unter „Datensicherung“ ein. Eine Gesamtsicherung enthält auch die Zugangsdaten; legen Sie deshalb ein Sicherungspasswort fest.
+
+### Ablageordner, Eingangsordner und Prüfer
+
+Der Server-Administrator trägt Eingangs- und Ablageordner in der App ein, nur aus dem eigenen Netz: einen lokalen Ordner des Servers oder einen NAS-Pfad mit Benutzer und Kennwort. Änderungen an Ordner- und NAS-Zielen (auch bei der Datensicherung) bestätigt er mit dem zweiten Faktor; richten Sie ihn vorher unter „Mein Zugang“ ein. Die nötigen Rechte und gesperrten Ordner beschreibt `NOTEBOOK_SERVER.html`. Mit einem echten NAS ist das noch nicht erprobt.
+
+Für eine Betriebsprüfung legen Sie unter „Benutzer“ einen Benutzer mit der Rolle „Prüfer“ an und legen auf der Seite „Betriebsprüfung“ fest, welche Jahre er sieht und bis wann (höchstens 90 Tage).
 
 ### Entfernen
 
