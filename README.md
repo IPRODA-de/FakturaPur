@@ -2,7 +2,7 @@
 
 FakturaPur ist ein Rechnungsprogramm für Selbstständige sowie kleine und mittlere Firmen. Sie schreiben Angebote und Rechnungen, erfassen Zeiten, legen Eingangsrechnungen ab und übergeben Ihre Daten an die Steuerberatung. Rechnungen entstehen auf Wunsch als E-Rechnung (ZUGFeRD oder XRechnung).
 
-FakturaPur läuft auf einem Windows-11-Rechner (64 Bit) und die Grundversion ist kostenlos. Die Webseite zum Produkt finden Sie unter https://www.iproda.de/FakturaPur.html.
+FakturaPur läuft auf einem Windows-11-Rechner (64 Bit). FakturaPur ist in seinem jetzigen Umfang kostenlos. Neue Zusatzmodule können später kostenpflichtig angeboten werden. Die Webseite zum Produkt finden Sie unter https://www.iproda.de/FakturaPur.html.
 
 > **Beta-Version.** Sie können von Beginn an dabei sein und Wünsche einstellen. Probleme beheben wir zeitnah, wir empfehlen mit Testdaten zu beginnen.
 
@@ -33,7 +33,7 @@ FakturaPur läuft auf einem Windows-11-Rechner (64 Bit) und die Grundversion ist
 - **Mehrere Benutzer** mit Administrator (im Betrieb mit zentralem Rechner) und **Rollen je Firma**: Sachbearbeiter, Freigeber, Zahlung, Leser und Prüfer. Ein Benutzer kann in jeder Firma eine andere Rolle haben.
 - **Automatische Datensicherung** mit Ablage in einem Ordner oder auf einem Netzlaufwerk.
 - **Mobil lesbar:** Die Oberfläche passt sich dem Handy an.
-- **E-Rechnungs-Viewer:** E-Rechnungen (XML, ZUGFeRD-PDF) lesbar wie eine Rechnung ansehen, drucken oder als PDF speichern, per Doppelklick oder „Öffnen mit“, mehrere Dateien in Reitern. Die Daten bleiben auf Ihrem Rechner. Der Viewer ist kostenlos und funktioniert auch ohne FakturaPur.
+- **E-Rechnungs-Viewer:** E-Rechnungen (XML, ZUGFeRD-PDF) lesbar wie eine Rechnung ansehen, drucken oder als PDF speichern, per Doppelklick oder „Öffnen mit“, mehrere Dateien in Reitern, mit Überweisungs-QR-Code (GiroCode) bei Rechnungen in Euro mit IBAN. Die Daten bleiben auf Ihrem Rechner. Der Viewer ist kostenlos und funktioniert auch ohne FakturaPur.
 
 ## Betriebsarten
 
@@ -44,12 +44,12 @@ Der **E-Rechnungs-Viewer** ist ein kostenloses Zusatzprogramm. Er braucht weder 
 
 ## Kostenlos starten
 
-Die Grundversion ist kostenlos. Nach dem Start können Sie eine **Beispielfirma mit erfundenen Daten** ausprobieren, ohne Ihre eigenen Daten anzufassen. Dann legen Sie Ihre eigene Firma an und starten.
+FakturaPur ist in seinem jetzigen Umfang kostenlos. Neue Zusatzmodule können später kostenpflichtig angeboten werden. Nach dem Start können Sie eine **Beispielfirma mit erfundenen Daten** ausprobieren, ohne Ihre eigenen Daten anzufassen. Dann legen Sie Ihre eigene Firma an und starten.
 
 ## Als Nächstes
 
 Diese Funktionen sind geplant und noch nicht enthalten:
-- Anmeldung über Active Directory
+- Rechnungen aus alten Programmen importieren und in E-Rechnungen umwandeln
 - KI-Unterstützung: Steuerung der App und Erfassung von Eingangsrechnungen
 
 ## Herunterladen
