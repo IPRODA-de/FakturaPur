@@ -54,7 +54,7 @@ Diese Funktionen sind geplant und noch nicht enthalten:
 
 ## Herunterladen
 
-Alle Dateien stehen unter „Releases“ in diesem Repository. Zu jeder Version gehören:
+Alle Dateien stehen unter [Releases](https://github.com/IPRODA-de/FakturaPur/releases/latest) in diesem Repository. Zu jeder Version gehören:
 
 | Datei | Wofür |
 |---|---|
