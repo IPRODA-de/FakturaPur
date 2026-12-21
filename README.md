@@ -6,6 +6,8 @@ FakturaPur läuft auf einem Windows-11-Rechner (64 Bit). FakturaPur ist in seine
 
 > **Beta-Version.** Sie können von Beginn an dabei sein und Wünsche einstellen. Probleme beheben wir zeitnah, wir empfehlen mit Testdaten zu beginnen.
 
+FakturaPur stellt die Technik bereit und leistet keine Steuerberatung. Bitte stimmen Sie Ihr Vorgehen mit Ihrem Steuerberater ab und verwenden Sie es erst nach dessen Freigabe.
+
 ## Was FakturaPur kann
 
 **Verkauf**
@@ -58,10 +60,11 @@ Alle Dateien stehen unter [Releases](https://github.com/IPRODA-de/FakturaPur/rel
 
 | Datei | Wofür |
 |---|---|
-| `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip` | A) der E-Rechnungs-Viewer |
-| `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip.sha256` | Prüfsumme dazu |
-| `FakturaPur-<Version>-win-x64.zip` | B) FakturaPur für den Arbeitsplatz (Windows 11, 64 Bit); ein .NET SDK ist nicht nötig |
-| `FakturaPur-<Version>-win-x64.zip.sha256` | Prüfsumme dazu |
+| `FakturaPur-Viewer-Setup-<Version>.exe` | A) der E-Rechnungs-Viewer: herunterladen, doppelt anklicken |
+| `FakturaPur-Setup-<Version>.exe` | B) FakturaPur für den Arbeitsplatz (Windows 11, 64 Bit): herunterladen, doppelt anklicken; ein .NET SDK ist nicht nötig |
+| `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip` | der Viewer als Paket zum Entpacken (auch für die automatische Aktualisierung) |
+| `FakturaPur-<Version>-win-x64.zip` | FakturaPur als Paket zum Entpacken, für den zentralen Rechner (C) und die automatische Aktualisierung |
+| `.sha256` zu jeder Datei | Prüfsumme dazu |
 | `update.json`, `viewer-update.json` | nur für die automatische Aktualisierung; bitte nicht herunterladen |
 
 Die Einträge „Source code“ fügt GitHub automatisch an; sie enthalten nur diese Seite, nicht das Programm.
@@ -69,21 +72,21 @@ Die Einträge „Source code“ fügt GitHub automatisch an; sie enthalten nur d
 **Prüfsumme vergleichen:** In der PowerShell im Ordner der heruntergeladenen Datei
 
 ```powershell
-Get-FileHash .\FakturaPur-<Version>-win-x64.zip -Algorithm SHA256
+Get-FileHash .\FakturaPur-Setup-<Version>.exe -Algorithm SHA256
 ```
 
-Die ausgegebene Zeichenfolge muss der in der `.sha256`-Datei gleichen (Groß- und Kleinschreibung spielt keine Rolle). Weicht sie ab, verwenden Sie das Paket nicht.
+Die ausgegebene Zeichenfolge muss der in der `.sha256`-Datei gleichen (Groß- und Kleinschreibung spielt keine Rolle). Weicht sie ab, verwenden Sie das Paket nicht. Die Prüfsumme belegt, dass die Datei vollständig und unverändert übertragen wurde; wer sie herausgegeben hat, belegt sie nicht, denn sie steht an derselben Stelle wie die Datei. Laden Sie die Programme deshalb nur von dieser Seite. Liegt dem Release `SHA256SUMS.txt.sig` bei, sind die Prüfsummen zusätzlich mit dem Schlüssel der automatischen Aktualisierung signiert.
 
 ## Installation
 
 Die Programme brauchen die Windows-Komponente „WebView2“, die auf Windows 11 in der Regel schon vorhanden ist.
 
-**Hinweis zu Windows:** Das Programm ist noch nicht digital signiert. Windows kann deshalb beim Entpacken oder Starten warnen („Der Computer wurde durch Windows geschützt“, SmartScreen). Vorbeugen: Rechtsklick auf die ZIP-Datei, „Eigenschaften“, „Zulassen“ anhaken, „OK“, dann erst entpacken. Erscheint die Warnung trotzdem, wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“.
+**Hinweis zu Windows:** Das Programm ist noch nicht digital signiert. Windows kann deshalb beim Starten oder Entpacken warnen („Der Computer wurde durch Windows geschützt“, SmartScreen). Vorbeugen: Rechtsklick auf die heruntergeladene Datei, „Eigenschaften“, „Zulassen“ anhaken, „OK“, dann erst starten oder entpacken. Erscheint die Warnung trotzdem, wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“. Ein Virenscanner kann eine unbekannte, nicht signierte Setup-Datei zurückhalten; nehmen Sie dann das Paket zum Entpacken. Ist „Intelligente App-Steuerung“ (Smart App Control) von Windows 11 eingeschaltet, blockiert sie nicht signierte Programme ganz.
 
 ### A) E-Rechnungs-Viewer
 
-1. `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip` herunterladen, die Prüfsumme vergleichen und die ZIP-Datei in einen beliebigen Ordner entpacken.
-2. Im Ordner `app` die Datei `FakturaPur.Viewer.exe` doppelt anklicken. Der Viewer startet.
+1. `FakturaPur-Viewer-Setup-<Version>.exe` herunterladen, die Prüfsumme vergleichen und die Datei doppelt anklicken. Sie bereitet die Installation in einem eigenen Ordner Ihres Benutzerkontos vor und räumt ihn danach wieder auf.
+2. Ohne Setup-Datei: die ZIP-Datei in einen beliebigen Ordner entpacken und im Ordner `app` die Datei `FakturaPur.Viewer.exe` doppelt anklicken.
 3. Beim ersten Start fragt er „Jetzt installieren?“. Mit „Ja“ richtet er sich für Ihr Benutzerkonto ein (ohne Administratorrechte): Startmenü, Desktop-Symbol, ein Eintrag unter „Apps“ sowie für XML- und PDF-Dateien der Eintrag unter „Öffnen mit“ und im Rechtsklick-Menü „Mit E-Rechnungs-Viewer öffnen“ (im kurzen Menü von Windows 11 gegebenenfalls erst unter „Weitere Optionen anzeigen“). Mit „Nein“ beendet sich das Programm wieder.
 4. Starten Sie den Viewer ab dann über das Startmenü oder das Desktop-Symbol. Das Symbol in der Taskleiste heften Sie selbst an (Rechtsklick auf das Symbol, „An Taskleiste anheften“).
 5. Eine E-Rechnung (XML oder PDF mit ZUGFeRD) auswählen, etwa per Doppelklick oder über „Datei wählen“. Sie sehen sie lesbar wie eine Rechnung; drucken oder als PDF speichern können Sie sie von dort. Das PDF trägt den Hinweis, dass es eine Kopie ist.
@@ -93,8 +96,8 @@ Die Programme brauchen die Windows-Komponente „WebView2“, die auf Windows 11
 
 ### B) Arbeitsplatz
 
-1. `FakturaPur-<Version>-win-x64.zip` herunterladen, die Prüfsumme vergleichen (siehe oben) und die ZIP-Datei in einen beliebigen Ordner entpacken.
-2. Im Ordner `app` die Datei `FakturaPur.exe` doppelt anklicken. FakturaPur startet.
+1. `FakturaPur-Setup-<Version>.exe` herunterladen, die Prüfsumme vergleichen (siehe oben) und die Datei doppelt anklicken.
+2. Ohne Setup-Datei: die ZIP-Datei in einen beliebigen Ordner entpacken und im Ordner `app` die Datei `FakturaPur.exe` doppelt anklicken.
 3. Beim ersten Start fragt das Programm „Jetzt installieren?“. Mit „Ja“ richtet es sich für Ihr Benutzerkonto ein (ohne Administratorrechte): Startmenü, Desktop-Symbol und ein Eintrag unter „Apps“. Mit „Nein“ beendet sich das Programm wieder.
 4. Starten Sie FakturaPur ab dann über das Startmenü oder das Desktop-Symbol; den entpackten Ordner brauchen Sie nicht mehr. Das Symbol in der Taskleiste heften Sie selbst an (Rechtsklick auf das Symbol, „An Taskleiste anheften“); Windows erlaubt das Programmen nicht.
 5. Beim ersten Start bestätigen Sie die Beta-Bedingungen und können die Beispielfirma ausprobieren oder gleich Ihre eigene Firma anlegen.
