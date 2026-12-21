@@ -13,7 +13,7 @@ FakturaPur läuft auf einem Windows-11-Rechner (64 Bit) und die Grundversion ist
 - **Angebote** schreiben.
 - **Zeiterfassung:** Zeiten je Projekt und Mitarbeiter erfassen, Zeitnachweise für den Kunden erstellen und alte Zeiten aus einer Excel-Vorlage oder JSON-Datei importieren. Aus offenen Zeiten entsteht mit einem Klick ein Rechnungsentwurf.
 - **Rechnungen** mit Positionen, Rabatt, Umsatzsteuer und Zahlungsziel, als PDF mit eingebetteter E-Rechnung (ZUGFeRD) oder als reine XRechnung. Die erzeugten Dateien werden mit dem Prüfwerkzeug KoSIT-Validator und mit Mustang geprüft. Auf der Rechnung steht ein QR-Code (GiroCode) zum Bezahlen per Banking-App. Reverse Charge ist berücksichtigt.
-- **Storno und Gutschrift:** Korrekturen laufen über eine Gutschrift.
+- **Storno und Korrektur:** Korrekturen laufen über eine Stornorechnung.
 - **Festschreiben (GoBD):** Eine festgeschriebene Rechnung lässt sich nicht mehr ändern; Änderungen werden nachvollziehbar protokolliert.
 - **CO2-Block für Heizöl:** Wer Heizöl verkauft, kann je Firma einen CO2-Block auf der Rechnung einschalten. Die Werte tragen Sie selbst ein.
 - **Offene Posten im Blick:** Die Übersicht zeigt, was offen, teilbezahlt oder überfällig ist.
