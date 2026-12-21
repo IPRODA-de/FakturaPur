@@ -1,4 +1,4 @@
-# FakturaPur
+# FakturaPur (Beta)
 
 FakturaPur ist ein Rechnungsprogramm für Selbstständige sowie kleine und mittlere Firmen. Sie schreiben Angebote und Rechnungen, erfassen Zeiten, legen Eingangsrechnungen ab und übergeben Ihre Daten an die Steuerberatung. Rechnungen entstehen auf Wunsch als E-Rechnung (ZUGFeRD oder XRechnung).
 
