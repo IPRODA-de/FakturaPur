@@ -4,7 +4,7 @@ FakturaPur ist ein Rechnungsprogramm für Selbstständige sowie kleine und mittl
 
 FakturaPur läuft auf einem Windows-11-Rechner (64 Bit) und die Grundversion ist kostenlos. Die Webseite zum Produkt finden Sie unter https://www.iproda.de/FakturaPur.html.
 
-> **Beta-Version.** Sie können von Beginn an dabei sein und Änderungen und Wünsche einstellen. Nicht alles ist schon fertig; Probleme beheben wir zeitnah. Legen Sie vor dem Einsatz mit echten Daten eine Datensicherung an.
+> **Beta-Version.** Sie können von Beginn an dabei sein und Wünsche einstellen. Probleme beheben wir zeitnah, wir empfehlen mit Testdaten zu beginnen.
 
 ## Was FakturaPur kann
 
@@ -25,13 +25,15 @@ FakturaPur läuft auf einem Windows-11-Rechner (64 Bit) und die Grundversion ist
 - **Kontoauszug-Abgleich:** Kontoauszüge einlesen und Zahlungen zuordnen; Zahlungskonten für Bank, Kreditkarte und PayPal.
 - **Export für die Steuerberatung:** Aus- und Eingangsrechnungen als DATEV-Datei nach öffentlicher DATEV-Spezifikation (EXTF) oder als CSV. Bereits Exportiertes ist markiert.
 - **Volltextsuche** über Kunden, Rechnungen, Angebote und Eingangsrechnungen.
+- **Ablageordner für Belege:** Auf Wunsch legt FakturaPur jede festgeschriebene Rechnung und jede Eingangsrechnung zusätzlich als Datei in einem Ordner ab, getrennt nach Ausgang, Eingang und Jahr, auch auf einem Netzlaufwerk.
+- **Betriebsprüfung:** Export der Daten und Belege für die Prüfung, befristeter Lesezugang für Prüfer (Server) oder Prüfermodus (Arbeitsplatz) und eine Vorlage für die Verfahrensdokumentation.
 
 **Betrieb**
 - **Mehrere Firmen** getrennt führen, jede mit eigenen Daten.
-- **Mehrere Benutzer** mit Administrator (im Betrieb mit zentralem Rechner) und **Rollen je Firma**: Sachbearbeiter, Freigeber, Zahlung und Leser. Ein Benutzer kann in jeder Firma eine andere Rolle haben.
+- **Mehrere Benutzer** mit Administrator (im Betrieb mit zentralem Rechner) und **Rollen je Firma**: Sachbearbeiter, Freigeber, Zahlung, Leser und Prüfer. Ein Benutzer kann in jeder Firma eine andere Rolle haben.
 - **Automatische Datensicherung** mit Ablage in einem Ordner oder auf einem Netzlaufwerk.
 - **Mobil lesbar:** Die Oberfläche passt sich dem Handy an.
-- **E-Rechnungs-Viewer:** E-Rechnungen (XML, ZUGFeRD-PDF) lesbar wie eine Rechnung ansehen, drucken oder als PDF speichern, per Doppelklick oder „Öffnen mit“. Die Daten bleiben auf Ihrem Rechner. Der Viewer ist kostenlos und funktioniert auch ohne FakturaPur.
+- **E-Rechnungs-Viewer:** E-Rechnungen (XML, ZUGFeRD-PDF) lesbar wie eine Rechnung ansehen, drucken oder als PDF speichern, per Doppelklick oder „Öffnen mit“, mehrere Dateien in Reitern. Die Daten bleiben auf Ihrem Rechner. Der Viewer ist kostenlos und funktioniert auch ohne FakturaPur.
 
 ## Betriebsarten
 
@@ -82,7 +84,7 @@ Die Programme brauchen die Windows-Komponente „WebView2“, die auf Windows 11
 
 1. `FakturaPur-E-Rechnungs-Viewer-<Version>-win-x64.zip` herunterladen, die Prüfsumme vergleichen und die ZIP-Datei in einen beliebigen Ordner entpacken.
 2. Im Ordner `app` die Datei `FakturaPur.Viewer.exe` doppelt anklicken. Der Viewer startet.
-3. Beim ersten Start fragt er „Jetzt installieren?“. Mit „Ja“ richtet er sich für Ihr Benutzerkonto ein (ohne Administratorrechte): Startmenü, Desktop-Symbol, ein Eintrag unter „Apps“ und der Eintrag unter „Öffnen mit“ für XML- und PDF-Dateien. Mit „Nein“ beendet sich das Programm wieder.
+3. Beim ersten Start fragt er „Jetzt installieren?“. Mit „Ja“ richtet er sich für Ihr Benutzerkonto ein (ohne Administratorrechte): Startmenü, Desktop-Symbol, ein Eintrag unter „Apps“ sowie für XML- und PDF-Dateien der Eintrag unter „Öffnen mit“ und im Rechtsklick-Menü „Mit E-Rechnungs-Viewer öffnen“ (im kurzen Menü von Windows 11 gegebenenfalls erst unter „Weitere Optionen anzeigen“). Mit „Nein“ beendet sich das Programm wieder.
 4. Starten Sie den Viewer ab dann über das Startmenü oder das Desktop-Symbol. Das Symbol in der Taskleiste heften Sie selbst an (Rechtsklick auf das Symbol, „An Taskleiste anheften“).
 5. Eine E-Rechnung (XML oder PDF mit ZUGFeRD) auswählen, etwa per Doppelklick oder über „Datei wählen“. Sie sehen sie lesbar wie eine Rechnung; drucken oder als PDF speichern können Sie sie von dort. Das PDF trägt den Hinweis, dass es eine Kopie ist.
 6. Rechnungen per Rechtsklick „Öffnen mit“ öffnen: Wählen Sie beim ersten Mal den Viewer aus und bestätigen Sie „Immer diese App verwenden“ (für XML ist das ein Doppelklick auf die Datei). Windows erlaubt Programmen nicht, das selbst festzulegen; Ihr Standardprogramm für PDF bleibt unverändert.
