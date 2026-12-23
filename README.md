@@ -79,7 +79,7 @@ Die ausgegebene Zeichenfolge muss der in der `.sha256`-Datei gleichen (Groß- un
 
 ## Installation
 
-Die Programme brauchen die Windows-Komponente „WebView2“, die auf Windows 11 in der Regel schon vorhanden ist.
+FakturaPur braucht am Arbeitsplatz für sein eigenes Fenster die Windows-Komponente „WebView2“, die auf Windows 11 in der Regel schon vorhanden ist. Der E-Rechnungs-Viewer braucht sie nicht.
 
 **Hinweis zu Windows:** Das Programm ist noch nicht digital signiert. Windows kann deshalb beim Starten oder Entpacken warnen („Der Computer wurde durch Windows geschützt“, SmartScreen). Vorbeugen: Rechtsklick auf die heruntergeladene Datei, „Eigenschaften“, „Zulassen“ anhaken, „OK“, dann erst starten oder entpacken. Erscheint die Warnung trotzdem, wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“. Ein Virenscanner kann eine unbekannte, nicht signierte Setup-Datei zurückhalten; nehmen Sie dann das Paket zum Entpacken. Ist „Intelligente App-Steuerung“ (Smart App Control) von Windows 11 eingeschaltet, blockiert sie nicht signierte Programme ganz.
 
@@ -92,7 +92,7 @@ Die Programme brauchen die Windows-Komponente „WebView2“, die auf Windows 11
 5. Eine E-Rechnung (XML oder PDF mit ZUGFeRD) auswählen, etwa per Doppelklick oder über „Datei wählen“. Sie sehen sie lesbar wie eine Rechnung; drucken oder als PDF speichern können Sie sie von dort. Das PDF trägt den Hinweis, dass es eine Kopie ist.
 6. Rechnungen per Rechtsklick „Öffnen mit“ öffnen: Wählen Sie beim ersten Mal den Viewer aus und bestätigen Sie „Immer diese App verwenden“ (für XML ist das ein Doppelklick auf die Datei). Windows erlaubt Programmen nicht, das selbst festzulegen; Ihr Standardprogramm für PDF bleibt unverändert.
 
-**Aktualisieren:** Gibt es eine neue Version, genügt ein Klick auf den Hinweis im Viewer; er lädt die neue Version, prüft sie, ersetzt sich und startet neu. **Entfernen:** unter „Apps“ in den Windows-Einstellungen („Installierte Apps“, E-Rechnungs-Viewer, „Deinstallieren“). Der Viewer liest die Datei nur auf Ihrem Rechner, speichert keine Rechnungsdaten und ist nur auf diesem Rechner erreichbar.
+**Aktualisieren:** Siehe unten unter „Aktualisierung“. **Entfernen:** unter „Apps“ in den Windows-Einstellungen („Installierte Apps“, E-Rechnungs-Viewer, „Deinstallieren“). Der Viewer liest die Datei nur auf Ihrem Rechner, speichert keine Rechnungsdaten und ist nur auf diesem Rechner erreichbar.
 
 ### B) Arbeitsplatz
 
@@ -114,13 +114,13 @@ Die vollständige Anleitung mit allen Befehlen, Voraussetzungen, Sicherung, Aktu
 
 FakturaPur sucht beim Start und danach alle 24 Stunden nach einer neuen Version. Die Suche lässt sich unter „Einstellungen“ abschalten.
 
-- **Am Arbeitsplatz:** Das Programm zeigt einen Hinweis. Ein Klick genügt: FakturaPur fragt nach, lädt die neue Version, prüft sie, ersetzt sich und startet neu. Ihre Daten bleiben erhalten. Eingespielt wird erst nach Ihrer Bestätigung.
+- **Am Arbeitsplatz:** Eine neue Version installiert sich beim Programmstart selbst, mit Hinweis („Jetzt nicht“ bricht ab): FakturaPur lädt sie, prüft die Signatur, sichert Ihre Daten und startet kurz neu. Während Sie arbeiten, wird nichts installiert. In den Einstellungen wählen Sie stattdessen „Nur anzeigen“ (Installation erst nach Ihrem Klick) oder „Aus“.
 - **Am zentralen Rechner:** Nur der Systemadministrator sieht den Hinweis und aktualisiert am Server selbst; Einzelheiten stehen in [BETRIEB.md](BETRIEB.md).
-- **Der E-Rechnungs-Viewer** arbeitet genauso: Hinweis, Klick, Bestätigung.
+- **Der E-Rechnungs-Viewer** arbeitet genauso; die drei Stufen wählen Sie unten im Fenster.
 
 ## Datenschutz
 
-Ihre Daten bleiben auf Ihrem eigenen Rechner. FakturaPur fragt nur bei GitHub nach neuen Versionen; GitHub sieht dabei die IP-Adresse des Rechners. Rechnungs- oder Kundendaten werden nie gesendet. Die Suche nach Versionen lässt sich in den Einstellungen abschalten; der E-Rechnungs-Viewer fragt erst nach Ihrer Bestätigung und lässt sich ebenso abschalten.
+Ihre Daten bleiben auf Ihrem eigenen Rechner. FakturaPur fragt nur bei GitHub nach neuen Versionen; GitHub sieht dabei die IP-Adresse des Rechners. Rechnungs- oder Kundendaten werden nie gesendet. Am Arbeitsplatz und im E-Rechnungs-Viewer werden neue, signierte Versionen beim Programmstart selbst installiert; in den Einstellungen (Viewer: unten im Fenster) stellen Sie auf „Nur anzeigen“ oder „Aus“. Ein Server wird nur durch den Serveradministrator aktualisiert. Vor jedem Update von FakturaPur entsteht eine Datensicherung. Der E-Rechnungs-Viewer fragt zum ersten Mal, nachdem Sie den Hinweis dazu bestätigt haben.
 
 ## Rückmeldung
 
