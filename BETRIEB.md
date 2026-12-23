@@ -44,13 +44,19 @@ Mit eigener Domain lässt sich statt der eigenen Zertifizierungsstelle ein Zerti
 
 ### Aktualisierung am Server
 
-Auf dem Server sieht nur der Systemadministrator den Hinweis auf eine neue Version. Er aktualisiert am Server selbst, als Administrator in der PowerShell:
+Auf dem Server sieht nur der Systemadministrator den Hinweis auf eine neue Version. Er aktualisiert am Server selbst, als Administrator in der PowerShell (statt `0.9.21` steht die Nummer der neuen Version):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\update.ps1" -Version 0.9.19
+powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\update.ps1" -Version 0.9.21
 ```
 
-Das Skript lädt das Paket von GitHub, prüft die Prüfsumme, sichert Programm und Daten, spielt die neue Version ein und prüft, ob sie antwortet; sonst holt es den alten Stand zurück. Danach jede Firma einmal öffnen. Legen Sie vorab eine Datensicherung an.
+Das Skript lädt das Paket von GitHub, prüft Signatur und Prüfsumme, sichert Programm und Daten, spielt die neue Version ein und prüft, ob sie antwortet; sonst holt es den alten Stand zurück. Ohne gültige Signatur ändert es nichts. Wer das Paket selbst herunterlädt (`-Package`), legt `.sha256`, `update.json` und `update.json.sig` aus derselben Veröffentlichung daneben. Danach jede Firma einmal öffnen. Legen Sie vorab eine Datensicherung an.
+
+**Per Klick:** Melden Sie sich **am Server selbst** (Adresse `localhost`) als Systemadministrator an. In der Hinweisleiste „Eine neue Version … ist verfügbar“ steht der Knopf „Jetzt aktualisieren“. Sie bestätigen die Rückfrage und dann mit Ihrem zweiten Faktor. Alle angemeldeten Benutzer werden sofort gewarnt; die Aktualisierung beginnt zwei Minuten später, während des Neustarts sind alle abgemeldet. Rufen Sie den Server dafür unter `localhost`, `127.0.0.1` oder `[::1]` auf. Läuft auf dem Server ein Proxy oder Tunnel, muss er die Kopfzeile `X-Forwarded-For` setzen, sonst sehen alle Besucher wie der Server selbst aus. Der Server startet die Windows-Aufgabe „FakturaPur Aktualisierung“ (Ordner `\FakturaPur`, Konto SYSTEM, ohne Zeitplan). Sie führt dasselbe `update.ps1 -Version …` aus wie oben: Prüfsumme und Signatur, Sicherung von Programm und Daten, Rückfall bei einem Fehler. Nach dem Neustart zeigt FakturaPur dem Systemadministrator das Ergebnis; der Ablauf steht in `update-protokoll.txt` im Programmordner. Von anderen Rechnern aus gibt es den Knopf nicht.
+
+**Erste Aktualisierung auf 0.9.21:** Entpacken Sie das neue Paket und führen Sie dessen `scripts\update.ps1 -Version 0.9.21` aus, nicht das Skript im Programmordner. Entpacken Sie in einen Ordner, in dem nur Administratoren schreiben dürfen (nicht in eine Netzwerkfreigabe), und vergleichen Sie vorher die SHA-256 der ZIP-Datei (`Get-FileHash <Datei>`) mit einer zweiten Quelle, zum Beispiel der Webseite: beim ersten Mal beweist die Signatur die Herkunft noch nicht. Nur das neue Skript richtet die Aufgabe für den Klick ein. Mit dem alten Skript läuft FakturaPur auch, der Knopf meldet dann aber, dass die Aufgabe fehlt.
+
+**Kein Hinweis auf eine neue Version?** Bis 0.9.20 hat ein Server nicht nach neuen Versionen gesucht, weil `setup.ps1` die Datei `VERSION.txt` nicht in den Programmordner kopiert hat. Ab 0.9.21 ist das behoben. Unter „Einstellungen“, „Daten“ sucht „Jetzt nach Updates suchen“ sofort (nur Systemadministrator) und nennt den Grund, wenn es nicht klappt. Ohne diesen Knopf läuft die erste Suche wenige Minuten (höchstens zehn) nach dem Start.
 
 **Zurück zum alten Stand:**
 
@@ -59,6 +65,43 @@ powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\up
 ```
 
 Achtung: Alles, was seit der Aktualisierung erfasst wurde, fehlt dann. Die Ordner `...vor-Update` enthalten vollständige Kopien mit Personendaten; löschen Sie sie, sobald alles geprüft ist.
+
+**„Die Daten stammen aus einer neueren Version“ nach einem Update:** Am Server holt `-Rollback` Programm und Daten gemeinsam zurück. Läuft trotzdem ein älteres Programm mit neueren Daten (zum Beispiel bei PostgreSQL), installieren Sie zuerst wieder die neuere Version. Läuft sie nicht, ersetzen Sie unter „Datensicherung“ jede betroffene Firma aus der Sicherung vor dem Update (Dateiname endet auf `_pre-update.zip`). Alles, was nach dieser Sicherung erfasst wurde, fehlt dann.
+
+### Aktualisierung wurde unterbrochen
+
+Bei Stromausfall, beendetem Skript oder nach der Zeitgrenze von vier Stunden kann FakturaPur stehen bleiben. Die Daten sind nicht gelöscht. Welcher Schritt zuletzt lief, steht in `update-protokoll.txt` im Programmordner (Klick) oder in der Konsole; `update.ps1` und `setup.ps1` merken sich den Abschnitt und nennen beim nächsten Lauf den richtigen Weg.
+
+| Abgebrochen bei | Richtig | Falsch |
+|---|---|---|
+| Sperren oder Sichern (das alte Programm ist vollständig) | `setup.ps1` aus `C:\Program Files\FakturaPur\scripts` ohne weitere Angaben: setzt die Rechte und startet | `-Rollback`: holt einen **älteren** Stand, neuere Eingaben fehlen |
+| „Neue Version einspielen“ (Programm fehlt oder ist unvollständig) | `update.ps1 -Rollback`: holt den eben gesicherten Stand | `update.ps1` erneut |
+| Rückfall | `update.ps1 -Rollback` erneut | |
+
+Meldet ein Skript, die Daten lägen unter einem Ordner mit `.probe-` im Namen, halten Sie **zuerst FakturaPur an** (als Administrator: `Stop-ScheduledTask -TaskPath '\FakturaPur\' -TaskName 'FakturaPur'`), sonst scheitert das Umbenennen. Führen Sie dann den genannten `Rename-Item`-Befehl aus. Liegt unter dem eigentlichen Namen inzwischen ein anderer (leerer) Ordner, benennen Sie ihn vorher um; löschen Sie nichts, bevor alles geprüft ist. Danach `setup.ps1` ausführen.
+
+**Wenn `-Rollback` dauerhaft scheitert:** Solange die Merkdatei `C:\Program Files\FakturaPur\update-schritt.txt` besteht, verweigern die Skripte jeden anderen Weg. Löschen Sie sie nur, wenn alles davon zutrifft: Die Meldung von `-Rollback` ist gelesen und ihre Ursache behoben oder nicht behebbar; der Datenordner liegt unter seinem richtigen Namen (nichts mit `.probe-`); `app\FakturaPur.Web.exe` im Programmordner ist vorhanden und vollständig (sonst aus dem Ordner `...vor-Update\<Stand>\app` oder aus dem entpackten Paket derselben Version zurückkopieren); Programm und Daten passen zusammen (beide aus demselben Stand). Danach `setup.ps1` ausführen und die Firmen prüfen. Im Zweifel vorher den ganzen Ordner `...vor-Update` sichern.
+
+### Datenordner verlegen
+
+Nötig, wenn `setup.ps1` oder `update.ps1` meldet, dass andere einen Ordner über dem Datenordner ändern dürfen. Alle Befehle als Administrator in der PowerShell; Beispiel von `D:\Daten\FakturaPur` nach `D:\FakturaPurDaten` (ungeprüft, vorher eine Datensicherung anlegen):
+
+1. FakturaPur anhalten: `Stop-ScheduledTask -TaskPath '\FakturaPur\' -TaskName 'FakturaPur'`
+2. Ordner verschieben (gleiches Laufwerk): `Move-Item -LiteralPath 'D:\Daten\FakturaPur' -Destination 'D:\FakturaPurDaten'`. Gibt es `D:\Daten\FakturaPur.vor-Update`, verschieben Sie ihn als `D:\FakturaPurDaten.vor-Update` mit.
+3. In `C:\Program Files\FakturaPur\server.json` bei `dataDir` den neuen Pfad eintragen, mit doppelten Schrägstrichen: `"D:\\FakturaPurDaten"`.
+4. `powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\setup.ps1"` ausführen: setzt die Rechte, passt die Aufgabe an und startet.
+5. In FakturaPur unter „Datensicherung“ das Ziel prüfen; wer `copy-setup.ps1` benutzt, führt es erneut aus.
+
+### Windows-Aufgaben
+
+FakturaPur startet als Windows-Aufgabe (Konto LOKALER DIENST, beim Hochfahren). Die Aufgaben „FakturaPur“ und „FakturaPur Zertifikat“ liegen in der Aufgabenplanung im Ordner **`\FakturaPur`**. Ältere Installationen hatten sie im Hauptordner; `update.ps1` zieht sie um (Konto, Zeitplan und Einstellungen bleiben, eine laufende Aufgabe wird vorher angehalten und danach wieder gestartet). Verwenden Sie dafür bei der ersten Aktualisierung das Skript **aus dem neuen Paket** (entpacken, dann `scripts\update.ps1`). Die Aufgabe „FakturaPur Sicherungskopie“ (nur wer `copy-setup.ps1` benutzt) bleibt im Hauptordner.
+
+FakturaPur von Hand neu starten, als Administrator in der PowerShell:
+
+```powershell
+Stop-ScheduledTask -TaskPath '\FakturaPur\' -TaskName 'FakturaPur'
+Start-ScheduledTask -TaskPath '\FakturaPur\' -TaskName 'FakturaPur'
+```
 
 ### Datensicherung
 
@@ -76,7 +119,7 @@ Für eine Betriebsprüfung legen Sie unter „Benutzer“ einen Benutzer mit der
 powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\remove.ps1"
 ```
 
-Die Daten bleiben erhalten; mit `-RemoveData` werden sie nach Rückfrage gelöscht.
+Das entfernt auch die Aufgaben samt dem Ordner `\FakturaPur`. Die Daten bleiben erhalten; mit `-RemoveData` werden sie nach Rückfrage gelöscht.
 
 ## Rückmeldung und Fehler
 
