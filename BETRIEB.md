@@ -82,6 +82,10 @@ Meldet ein Skript, die Daten lägen unter einem Ordner mit `.probe-` im Namen, h
 
 **Wenn `-Rollback` dauerhaft scheitert:** Solange die Merkdatei `C:\Program Files\FakturaPur\update-schritt.txt` besteht, verweigern die Skripte jeden anderen Weg. Löschen Sie sie nur, wenn alles davon zutrifft: Die Meldung von `-Rollback` ist gelesen und ihre Ursache behoben oder nicht behebbar; der Datenordner liegt unter seinem richtigen Namen (nichts mit `.probe-`); `app\FakturaPur.Web.exe` im Programmordner ist vorhanden und vollständig (sonst aus dem Ordner `...vor-Update\<Stand>\app` oder aus dem entpackten Paket derselben Version zurückkopieren); Programm und Daten passen zusammen (beide aus demselben Stand). Danach `setup.ps1` ausführen und die Firmen prüfen. Im Zweifel vorher den ganzen Ordner `...vor-Update` sichern.
 
+### Sonderrechte auf einem übergeordneten Ordner
+
+Meldet ein Skript, ein Konto habe Sonderrechte auf einem Ordner über dem Datenordner (zum Beispiel `C:\`), prüfen Sie zuerst als Administrator mit `icacls C:\` (den gemeldeten Ordner einsetzen), welches Konto dort eingetragen ist. Ein verwaistes Konto erscheint nur als Kennung der Form `S-1-5-21-…` ohne Namen; entfernen Sie es mit `icacls C:\ /remove "*S-1-5-21-…"` (die vollständige Kennung aus der Ausgabe) und starten Sie das Skript erneut. Einträge mit Namen und andere Kennungen (etwa `S-1-15-…`) entfernen Sie nicht. Auf einem Rechner in einer Domäne erscheinen auch gültige Konten ohne Namen, wenn der Domänencontroller nicht erreichbar ist: klären Sie dort vorher mit der IT, ob das Konto wirklich gelöscht ist. Notieren Sie die Ausgabe von `icacls` vor der Änderung. Bleibt die Meldung, verlegen Sie den Datenordner.
+
 ### Datenordner verlegen
 
 Nötig, wenn `setup.ps1` oder `update.ps1` meldet, dass andere einen Ordner über dem Datenordner ändern dürfen. Alle Befehle als Administrator in der PowerShell; Beispiel von `D:\Daten\FakturaPur` nach `D:\FakturaPurDaten` (ungeprüft, vorher eine Datensicherung anlegen):
