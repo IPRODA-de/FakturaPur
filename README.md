@@ -115,7 +115,7 @@ Die vollständige Anleitung mit allen Befehlen, Voraussetzungen, Sicherung, Aktu
 FakturaPur sucht beim Start und danach alle 24 Stunden nach einer neuen Version. Die Suche lässt sich unter „Einstellungen“ abschalten.
 
 - **Am Arbeitsplatz:** Eine neue Version installiert sich beim Programmstart selbst, mit Hinweis („Jetzt nicht“ bricht ab): FakturaPur lädt sie, prüft die Signatur, sichert Ihre Daten und startet kurz neu. Während Sie arbeiten, wird nichts installiert. In den Einstellungen wählen Sie stattdessen „Nur anzeigen“ (Installation erst nach Ihrem Klick) oder „Aus“.
-- **Am zentralen Rechner:** Nur der Systemadministrator sieht den Hinweis und aktualisiert am Server selbst; Einzelheiten stehen in [BETRIEB.md](BETRIEB.md).
+- **Am zentralen Rechner:** Nur der Systemadministrator sieht den Hinweis und aktualisiert per Klick, mit zweitem Faktor, im eigenen Netz über https oder am Server selbst; Einzelheiten stehen in [BETRIEB.md](BETRIEB.md).
 - **Der E-Rechnungs-Viewer** arbeitet genauso; die drei Stufen wählen Sie unten im Fenster.
 
 ## Datenschutz
