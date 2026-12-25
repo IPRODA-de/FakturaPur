@@ -44,15 +44,19 @@ Mit eigener Domain lässt sich statt der eigenen Zertifizierungsstelle ein Zerti
 
 ### Aktualisierung am Server
 
-Auf dem Server sieht nur der Systemadministrator den Hinweis auf eine neue Version. Er aktualisiert am Server selbst, als Administrator in der PowerShell (statt `0.9.21` steht die Nummer der neuen Version):
+Auf dem Server sieht nur der Systemadministrator den Hinweis auf eine neue Version.
+
+**Per Klick (ab 0.9.23 auch von einem anderen Rechner):** Melden Sie sich als Systemadministrator an, entweder im eigenen Netz über `https://` oder am Server selbst unter `localhost`, `127.0.0.1` oder `[::1]`. Aus dem Internet und über `http://` aus dem Netz gibt es den Knopf nicht. In der Hinweisleiste „Eine neue Version … ist verfügbar“ klicken Sie auf „Jetzt aktualisieren“, bestätigen die Rückfrage und dann mit Ihrem zweiten Faktor. Alle angemeldeten Benutzer werden sofort gewarnt; die Aktualisierung beginnt zwei Minuten später, während des Neustarts sind alle abgemeldet. Der Server startet die Windows-Aufgabe „FakturaPur Aktualisierung“ (Ordner `\FakturaPur`, Konto SYSTEM, ohne Zeitplan); sie prüft Prüfsumme und Signatur, sichert Programm und Daten und holt bei einem Fehler den alten Stand zurück. Stand, Ergebnis und bei einem Fehler Grund und Protokoll zeigt FakturaPur dem Systemadministrator selbst an.
+
+Läuft ein Proxy oder Tunnel davor, muss er unter `KnownProxies` eingetragen sein und die Kopfzeilen `X-Forwarded-For` und `X-Forwarded-Proto` setzen. Ein nicht eingetragener Proxy oder Tunnel ohne diese Kopfzeilen lässt Fremde wie Rechner aus dem eigenen Netz aussehen; das betrifft auch die Verwaltungsseiten. Dasselbe gilt für jede Weitergabe ohne Kopfzeilen: einen Router, der Besucher aus dem Internet unter seiner Adresse im Netz weiterreicht (Quell-NAT), eine Portweiterleitung auf dem Server (`netsh interface portproxy`), `ssh -R` oder einen TCP-Tunnel. Richten Sie so etwas für FakturaPur nicht ein.
+
+**Notfallweg ohne Klick**, am Server als Administrator in der PowerShell (statt `0.9.21` steht die Nummer der neuen Version):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "C:\Program Files\FakturaPur\scripts\update.ps1" -Version 0.9.21
 ```
 
 Das Skript lädt das Paket von GitHub, prüft Signatur und Prüfsumme, sichert Programm und Daten, spielt die neue Version ein und prüft, ob sie antwortet; sonst holt es den alten Stand zurück. Ohne gültige Signatur ändert es nichts. Wer das Paket selbst herunterlädt (`-Package`), legt `.sha256`, `update.json` und `update.json.sig` aus derselben Veröffentlichung daneben. Danach jede Firma einmal öffnen. Legen Sie vorab eine Datensicherung an.
-
-**Per Klick:** Melden Sie sich **am Server selbst** (Adresse `localhost`) als Systemadministrator an. In der Hinweisleiste „Eine neue Version … ist verfügbar“ steht der Knopf „Jetzt aktualisieren“. Sie bestätigen die Rückfrage und dann mit Ihrem zweiten Faktor. Alle angemeldeten Benutzer werden sofort gewarnt; die Aktualisierung beginnt zwei Minuten später, während des Neustarts sind alle abgemeldet. Rufen Sie den Server dafür unter `localhost`, `127.0.0.1` oder `[::1]` auf. Läuft auf dem Server ein Proxy oder Tunnel, muss er die Kopfzeile `X-Forwarded-For` setzen, sonst sehen alle Besucher wie der Server selbst aus. Der Server startet die Windows-Aufgabe „FakturaPur Aktualisierung“ (Ordner `\FakturaPur`, Konto SYSTEM, ohne Zeitplan). Sie führt dasselbe `update.ps1 -Version …` aus wie oben: Prüfsumme und Signatur, Sicherung von Programm und Daten, Rückfall bei einem Fehler. Nach dem Neustart zeigt FakturaPur dem Systemadministrator das Ergebnis; der Ablauf steht in `update-protokoll.txt` im Programmordner. Von anderen Rechnern aus gibt es den Knopf nicht.
 
 **Erste Aktualisierung auf 0.9.21:** Entpacken Sie das neue Paket und führen Sie dessen `scripts\update.ps1 -Version 0.9.21` aus, nicht das Skript im Programmordner. Entpacken Sie in einen Ordner, in dem nur Administratoren schreiben dürfen (nicht in eine Netzwerkfreigabe), und vergleichen Sie vorher die SHA-256 der ZIP-Datei (`Get-FileHash <Datei>`) mit einer zweiten Quelle, zum Beispiel der Webseite: beim ersten Mal beweist die Signatur die Herkunft noch nicht. Nur das neue Skript richtet die Aufgabe für den Klick ein. Mit dem alten Skript läuft FakturaPur auch, der Knopf meldet dann aber, dass die Aufgabe fehlt.
 
