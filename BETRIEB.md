@@ -42,6 +42,23 @@ Die ausführliche Anleitung `NOTEBOOK_SERVER.html` liegt im Programmpaket.
 
 Mit eigener Domain lässt sich statt der eigenen Zertifizierungsstelle ein Zertifikat von Let's Encrypt verwenden (`setup.ps1 -Domain ... -AcmeEmail ...`). Das ist in `NOTEBOOK_SERVER.html` beschrieben und noch nicht auf allen Geräten erprobt.
 
+### Zertifikat aus einer PEM-Datei eines anderen Werkzeugs (freiwillig)
+
+Ohne diesen Schritt ändert sich nichts: `setup.ps1` und `update.ps1` richten dafür nichts ein. Erneuert ein anderes Werkzeug das Zertifikat für Ihren eigenen Domainnamen und legt es als **eine PEM-Datei** ab (Zertifikat, Zwischenzertifikate, unverschlüsselter Schlüssel), übernimmt FakturaPur es mit `uebernehmen-cert.ps1`. Voraussetzung: Die Domain ist mit `setup.ps1 -Domain` eingerichtet (ab Version 0.9.28). PowerShell als Administrator, im Ordner `C:\Program Files\FakturaPur\scripts`; `rechnung.example.de` und `D:\Zertifikate\zertifikat.pem` sind erfundene Beispiele für Ihren Namen und Ihre Datei:
+
+```
+powershell -ExecutionPolicy Bypass -File .\uebernehmen-cert.ps1 -Domain rechnung.example.de -Pem D:\Zertifikate\zertifikat.pem -Pruefen
+powershell -ExecutionPolicy Bypass -File .\uebernehmen-cert.ps1 -Domain rechnung.example.de -Pem D:\Zertifikate\zertifikat.pem
+powershell -ExecutionPolicy Bypass -File .\uebernehmen-cert.ps1 -Domain rechnung.example.de -Pem D:\Zertifikate\zertifikat.pem -Einrichten
+```
+
+- `-Pruefen` meldet nur und ändert nichts. Ohne Angabe übernimmt das Skript sofort. `-Einrichten` legt die Aufgabe „FakturaPur Zertifikat Übernahme <Domain>“ an (täglich 5:00 Uhr, SYSTEM), je Domain eine eigene.
+- Die Datei wird nur gelesen. Der Schlüssel geht nicht exportierbar in den Speicher des Rechners; es entsteht keine PFX- oder Schlüsseldatei. Die PEM-Datei und ihr Ordner dürfen für „Jeder“, „Benutzer“ und „Authentifizierte Benutzer“ weder lesbar noch änderbar sein, sonst übernimmt das Skript nichts; nur SYSTEM, Administratoren und das liefernde Werkzeug sollen Zugriff haben (Ordner unter `C:\ProgramData` erben standardmäßig Leserecht für „Benutzer“; dann die Vererbung abschalten).
+- Übernommen wird nur ein Zertifikat, das später abläuft als das benutzte (außer das benutzte fehlt, ist abgelaufen oder ein Testzertifikat).
+- Ist das Zertifikat gleich, passiert nichts. Sonst startet FakturaPur kurz neu; liefert der Server danach nicht das neue Zertifikat aus, gilt wieder das alte, das Skript endet mit Fehler und `acmeStatus` in `server.json` nennt den Grund.
+- `renew-cert.ps1` erneuert und mahnt diese Domain nicht mehr. Läuft das Zertifikat in der Datei in weniger als 20 Tagen ab, meldet das die Übernahme und FakturaPur erinnert.
+- Zurück zu Let's Encrypt durch FakturaPur: die Aufgabe der Domain in der Aufgabenplanung löschen, die Domain entfernen und neu einrichten, **mit `-Produktion`** (sonst gibt es nur ein Testzertifikat) und mit Ihren früheren Angaben (`-AcmeHook`, `-AcmeEmail`). Zweite Domain: `setup.ps1 -OhneDomain2`, dann `setup.ps1 -Domain2 <zweite> -Produktion`. Erste Domain: `setup.ps1 -OhneDomain` (entfernt **beide**, deren Aufgaben auch löschen), dann `setup.ps1 -Domain <erste> -Domain2 <zweite> -Produktion`.
+
 ### Aktualisierung am Server
 
 Auf dem Server sieht nur der Systemadministrator den Hinweis auf eine neue Version.
